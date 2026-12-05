@@ -6,15 +6,13 @@
 
 using Pattern = std::array<bool, 16>;
 
-Pattern InsertPoints(std::vector<int> points)
+Pattern InsertPoints(const std::vector<int> &points)
 {
     Pattern pattern{};
-    int point;
 
-    for (int i = 0; i < points.size(); i++)
+    for (int p : points)
     {
-        point = points[i];
-        pattern[point] = true;
+        pattern[p] = true;
     }
 
     return pattern;
@@ -40,7 +38,7 @@ std::vector<int> Readpoints()
         input >> std::ws;
         if (input.peek() == std::char_traits<char>::eof())
         {
-            std::cout << "入力が確認されませんでした。もう一度やり直してください。\n";
+            std::cerr << "入力が確認されませんでした。もう一度やり直してください。\n";
             continue;
         }
 
@@ -58,7 +56,7 @@ std::vector<int> Readpoints()
 
         if (!input.eof())
         {
-            std::cout << "文字が入力されました。もう一度やり直してください。\n";
+            std::cerr << "文字が入力されました。もう一度やり直してください。\n";
             continue;
         }
 
@@ -66,14 +64,14 @@ std::vector<int> Readpoints()
             break;
         else
         {
-            std::cout << "有効な数字が入力されませんでした。もう一度やり直してください。\n";
+            std::cerr << "有効な数字が入力されませんでした。もう一度やり直してください。\n";
         }
     }
 
     return points;
 }
 
-std::string RenderPattern(Pattern pattern)
+std::string RenderPattern(const Pattern &pattern)
 {
     std::string steps = "[";
 
@@ -91,20 +89,4 @@ std::string RenderPattern(Pattern pattern)
     steps += "]";
 
     return steps;
-}
-
-int main()
-{
-    Pattern pattern;
-    std::string steps;
-    std::vector<int> points;
-
-    points = Readpoints();
-
-    pattern = InsertPoints(points);
-    steps = RenderPattern(pattern);
-
-    std::cout << steps << "\n";
-
-    return 0;
 }

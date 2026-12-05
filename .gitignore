@@ -3,3 +3,8 @@
 *.obj
 *.pdb
 *.ilk
+
+# 無視するファイル
+debug.cpp
+
+build/
