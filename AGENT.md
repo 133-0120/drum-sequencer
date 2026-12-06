@@ -350,6 +350,8 @@ GitHubには完成したコードだけでなく、README、設計意図、テ�
 - （小）`cin.ignore()`は1文字しか捨てない。`std::numeric_limits<std::streamsize>::max(), '\n'`で改行まで捨てると確実
 - （小）`play_sound`の未使用変数`c`、debug.cppの`#include "iostream"`は`<iostream>`に
 
+- （12/6・後回し）入力処理の共通化：`Readpoints`とBPM入力で「1行読む→数字に変換→文字が混ざっていたら弾く」が重複している。`input.h/.cpp`に「1行読んで数字を全部`vector<int>`で返す（失敗時は`std::nullopt`）」関数を作り、範囲・個数のチェックは呼び出し側で行う形を検討する。`Readpoints`自体も入力の担当なので`input`へ移す候補
+
 ### 未着手
 
 - 詳細仕様の決定
