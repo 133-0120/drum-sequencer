@@ -1,5 +1,8 @@
 #include "miniaudio.h"
+#include "play_sound.h"
 #include <iostream>
+#include <thread>
+#include <chrono>
 
 const int BPM = 120;
 
@@ -14,10 +17,20 @@ bool init_engine(ma_engine &engine)
     return true;
 }
 
-void play_sound(ma_engine &engine)
+void play_sound(ma_engine &engine, const Pattern &pattern)
 {
-    ma_engine_play_sound(&engine, "../sound/snare.wav", nullptr);
+    std::cout << "音源を再生しています...\n";
 
-    std::cout << "音源を再生しています... Enter キーで終了\n";
+    for (bool on : pattern)
+    {
+        if (on)
+        {
+            ma_engine_play_sound(&engine, "../sound/snare.wav", nullptr);
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(125));
+    }
+
+    std::cout << "Enter キーで終了\n";
+
     std::cin.get(); /*Entrerが押される(この文字に改行が入る)まで待つ*/
 }
