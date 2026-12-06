@@ -1,10 +1,10 @@
+#include "16steps.h"
 #include <iostream>
 #include <string>
 #include <array>
 #include <sstream>
 #include <vector>
-
-using Pattern = std::array<bool, 16>;
+#include <optional>using Pattern = std::array<bool, 16>;
 
 Pattern InsertPoints(const std::vector<int> &points)
 {
@@ -18,7 +18,7 @@ Pattern InsertPoints(const std::vector<int> &points)
     return pattern;
 }
 
-std::vector<int> Readpoints()
+std::optional<std::vector<int>> Readpoints()
 {
     bool valid;
     int step;
@@ -31,7 +31,12 @@ std::vector<int> Readpoints()
         points.clear();
 
         std::cout << "ONにするステップを入力（例：1 5 9 13）:";
-        std::getline(std::cin, line);
+        if (!(std::getline(std::cin, line)))
+        {
+            std::cerr << "入力の取得に失敗しました。\n";
+            return std::nullopt;
+        }
+
         std::istringstream input(line);
 
         /*入力が空、空白のみの処理*/
