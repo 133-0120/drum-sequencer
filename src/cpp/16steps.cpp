@@ -4,7 +4,9 @@
 #include <array>
 #include <sstream>
 #include <vector>
-#include <optional>using Pattern = std::array<bool, 16>;
+#include <optional>
+
+using Pattern = std::array<bool, 16>;
 
 Pattern InsertPoints(const std::vector<int> &points)
 {
