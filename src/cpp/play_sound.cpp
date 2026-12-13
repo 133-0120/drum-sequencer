@@ -24,13 +24,14 @@ void play_sound(ma_engine &engine, const Pattern &pattern, int one_step)
 {
     std::cout << "音源を再生しています...\n";
 
-    for (bool on : pattern)
+    auto start = std::chrono::steady_clock::now();
+    for (std::size_t i = 0; i < pattern.size(); i++)
     {
-        if (on)
+        if (pattern[i])
         {
             ma_engine_play_sound(&engine, "../sound/snare.wav", nullptr);
         }
-        std::this_thread::sleep_for(std::chrono::microseconds(one_step));
+        std::this_thread::sleep_until(start + (i + 1) * std::chrono::microseconds(one_step));
     }
 
     std::cout << "Enter キーで終了\n";

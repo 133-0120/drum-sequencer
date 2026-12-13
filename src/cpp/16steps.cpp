@@ -82,7 +82,7 @@ std::string RenderPattern(const Pattern &pattern)
 
     for (int i = 0; i < 16; i++)
     {
-        if (pattern[i] == true)
+        if (pattern[i])
         {
             steps += "X";
         }
