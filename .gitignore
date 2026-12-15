@@ -6,5 +6,6 @@
 
 # 無視するファイル
 debug.cpp
+AGENT.md
 
 build/
