@@ -1,5 +1,6 @@
 #include "miniaudio.h"
 #include "play_sound.h"
+#include "track.h"
 #include <iostream>
 #include <thread>
 #include <chrono>
@@ -30,6 +31,34 @@ void play_sound(ma_engine &engine, const Pattern &pattern, int one_step)
         if (pattern[i])
         {
             ma_engine_play_sound(&engine, "../sound/snare.wav", nullptr);
+        }
+        std::this_thread::sleep_until(start + (i + 1) * std::chrono::microseconds(one_step));
+    }
+
+    std::cout << "Enter キーで終了\n";
+
+    std::cin.get(); /*Entrerが押される(この文字に改行が入る)まで待つ*/
+}
+
+void play_sounds(ma_engine &engine, const std::vector<Track> &tracks, int one_step)
+{
+    int valid;
+    std::cout << "音源を再生しています...\n";
+
+    auto start = std::chrono::steady_clock::now();
+
+    for (std::size_t i = 0; i < 16; i++)
+    {
+        for (const Track &track : tracks)
+        {
+            if (track.pattern[i])
+            {
+                valid = ma_engine_play_sound(&engine, track.file_path.c_str(), nullptr);
+                if (valid != 0)
+                {
+                    std::cerr << "音源の再生に失敗しました。失敗した音源：" + track.name;
+                }
+            }
         }
         std::this_thread::sleep_until(start + (i + 1) * std::chrono::microseconds(one_step));
     }
