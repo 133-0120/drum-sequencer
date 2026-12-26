@@ -7,8 +7,7 @@
 
 std::vector<Track> TrackList::GetTracks() const
 {
-    std::vector<Track> my_tracks = tracks;
-    return my_tracks;
+    return tracks;
 }
 
 bool TrackList::AddTrack(std::string track_name)

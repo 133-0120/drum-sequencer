@@ -21,7 +21,7 @@ int main()
         std::string steps;
         std::optional<std::vector<int>> result;
 
-        result = Readpoints();
+        result = ReadPoints();
         if (!result)
         {
             return 1;
@@ -73,21 +73,21 @@ int main()
             return 1;
         }
 
-        result = Readpoints();
+        result = ReadPoints();
         if (!result)
         {
             return 1;
         }
         pattern = InsertPoints(*result);
 
-        valid = init_engine(engine);
+        valid = InitEngine(engine);
         if (!valid)
         {
             return -1;
         }
 
-        one_step = calcOneStep(bpm);
-        play_sound(engine, pattern, one_step);
+        one_step = CalcOneStep(bpm);
+        PlaySound(engine, pattern, one_step);
 
         ma_engine_uninit(&engine);
     }
@@ -154,7 +154,7 @@ int main()
             std::cerr << "無効なBPM(テンポ)が入力されました。1以上の数字を入力してください。\n";
             return 1;
         }
-        one_step = calcOneStep(bpm);
+        one_step = CalcOneStep(bpm);
 
         std::vector<Track> current_tracks = track_list.GetTracks();
 
@@ -162,7 +162,7 @@ int main()
         {
             std::cout << track.name + "のステップ\n";
 
-            result = Readpoints();
+            result = ReadPoints();
             if (!result)
             {
                 return 1;
@@ -171,13 +171,13 @@ int main()
             track.pattern = InsertPoints(*result);
         }
 
-        valid = init_engine(engine);
+        valid = InitEngine(engine);
         if (!valid)
         {
             return 1;
         }
 
-        play_sounds(engine, current_tracks, one_step);
+        PlaySounds(engine, current_tracks, one_step);
 
         ma_engine_uninit(&engine);
     }

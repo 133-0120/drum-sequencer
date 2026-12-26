@@ -5,7 +5,7 @@
 #include <thread>
 #include <chrono>
 
-bool init_engine(ma_engine &engine)
+bool InitEngine(ma_engine &engine)
 {
     if (ma_engine_init(nullptr, &engine) != MA_SUCCESS)
     {
@@ -16,12 +16,12 @@ bool init_engine(ma_engine &engine)
     return true;
 }
 
-int calcOneStep(int bpm)
+int CalcOneStep(int bpm)
 {
     return ((60 * 1000000) / bpm) / 4;
 }
 
-void play_sound(ma_engine &engine, const Pattern &pattern, int one_step)
+void PlaySound(ma_engine &engine, const Pattern &pattern, int one_step)
 {
     std::cout << "音源を再生しています...\n";
 
@@ -37,12 +37,12 @@ void play_sound(ma_engine &engine, const Pattern &pattern, int one_step)
 
     std::cout << "Enter キーで終了\n";
 
-    std::cin.get(); /*Entrerが押される(この文字に改行が入る)まで待つ*/
+    std::cin.get(); /*Enterが押される(この文字に改行が入る)まで待つ*/
 }
 
-void play_sounds(ma_engine &engine, const std::vector<Track> &tracks, int one_step)
+void PlaySounds(ma_engine &engine, const std::vector<Track> &tracks, int one_step)
 {
-    int valid;
+    int result;
     std::cout << "音源を再生しています...\n";
 
     auto start = std::chrono::steady_clock::now();
@@ -53,8 +53,8 @@ void play_sounds(ma_engine &engine, const std::vector<Track> &tracks, int one_st
         {
             if (track.pattern[i])
             {
-                valid = ma_engine_play_sound(&engine, track.file_path.c_str(), nullptr);
-                if (valid != 0)
+                result = ma_engine_play_sound(&engine, track.file_path.c_str(), nullptr);
+                if (result != 0)
                 {
                     std::cerr << "音源の再生に失敗しました。失敗した音源：" + track.name + "\n";
                 }
@@ -65,5 +65,5 @@ void play_sounds(ma_engine &engine, const std::vector<Track> &tracks, int one_st
 
     std::cout << "Enter キーで終了\n";
 
-    std::cin.get(); /*Entrerが押される(この文字に改行が入る)まで待つ*/
+    std::cin.get(); /*Enterが押される(この文字に改行が入る)まで待つ*/
 }

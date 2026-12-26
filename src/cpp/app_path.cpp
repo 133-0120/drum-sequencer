@@ -1,3 +1,4 @@
+#include "app_path.h"
 #include <windows.h>
 #include <string>
 #include <vector>

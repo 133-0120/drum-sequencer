@@ -18,7 +18,7 @@ Pattern InsertPoints(const std::vector<int> &points)
     return pattern;
 }
 
-std::optional<std::vector<int>> Readpoints()
+std::optional<std::vector<int>> ReadPoints()
 {
     bool valid;
     int step;
