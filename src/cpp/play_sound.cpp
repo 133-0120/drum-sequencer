@@ -21,7 +21,7 @@ int CalcOneStep(int bpm)
     return ((60 * 1000000) / bpm) / 4;
 }
 
-void PlaySound(ma_engine &engine, const Pattern &pattern, int one_step)
+void PlayPattern(ma_engine &engine, const Pattern &pattern, int one_step)
 {
     std::cout << "音源を再生しています...\n";
 

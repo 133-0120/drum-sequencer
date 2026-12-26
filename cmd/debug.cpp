@@ -87,7 +87,7 @@ int main()
         }
 
         one_step = CalcOneStep(bpm);
-        PlaySound(engine, pattern, one_step);
+        PlayPattern(engine, pattern, one_step);
 
         ma_engine_uninit(&engine);
     }
