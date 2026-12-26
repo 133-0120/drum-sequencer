@@ -5,13 +5,13 @@
 #include <string>
 #include <iostream>
 
-std::vector<Track> TracksList::GetTracks() const
+std::vector<Track> TrackList::GetTracks() const
 {
     std::vector<Track> my_tracks = tracks;
     return my_tracks;
 }
 
-bool TracksList::AddTrack(std::string track_name)
+bool TrackList::AddTrack(std::string track_name)
 {
     std::string track_filename = track_name + ".wav";
 

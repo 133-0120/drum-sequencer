@@ -94,7 +94,7 @@ int main()
 
     else if (num == 2)
     {
-        TracksList tracks;
+        TrackList track_list;
         std::string line;
         std::optional<std::vector<int>> result;
         ma_engine engine;
@@ -108,19 +108,19 @@ int main()
         //     std::cout << "soundファイルにある音源：";
         // }
 
-        valid = tracks.AddTrack("snare");
+        valid = track_list.AddTrack("snare");
         if (!valid)
         {
             return 1;
         }
 
-        valid = tracks.AddTrack("kick");
+        valid = track_list.AddTrack("kick");
         if (!valid)
         {
             return 1;
         }
 
-        valid = tracks.AddTrack("hihat");
+        valid = track_list.AddTrack("hihat");
         if (!valid)
         {
             return 1;
@@ -156,7 +156,7 @@ int main()
         }
         one_step = calcOneStep(bpm);
 
-        std::vector<Track> current_tracks = tracks.GetTracks();
+        std::vector<Track> current_tracks = track_list.GetTracks();
 
         for (Track &track : current_tracks)
         {

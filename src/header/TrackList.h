@@ -3,7 +3,7 @@
 #include <vector>
 #include <string>
 
-class TracksList
+class TrackList
 {
 private:
     std::vector<Track> tracks;
