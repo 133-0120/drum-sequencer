@@ -56,7 +56,7 @@ void play_sounds(ma_engine &engine, const std::vector<Track> &tracks, int one_st
                 valid = ma_engine_play_sound(&engine, track.file_path.c_str(), nullptr);
                 if (valid != 0)
                 {
-                    std::cerr << "音源の再生に失敗しました。失敗した音源：" + track.name;
+                    std::cerr << "音源の再生に失敗しました。失敗した音源：" + track.name + "\n";
                 }
             }
         }

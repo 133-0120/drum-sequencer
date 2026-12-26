@@ -1,0 +1,9 @@
+Drum samples: Virtuosity Drums (Versilian Studios / Karoryfer Samples)
+Source: https://github.com/sfzinstruments/virtuosity_drums (commit 9f04cf9a734527edfbb0a4eee1f674e45bbf71bc)
+License: CC0 1.0 Universal  https://creativecommons.org/publicdomain/zero/1.0/
+
+kick.wav  <- Samples/kickmic/kick/kickmic_kick_snoff_vl4_rr1.flac
+snare.wav <- Samples/snaremic/snare/snaremic_snare_center_vl30.flac
+hihat.wav <- Samples/oh/hh/oh_hh_closed_vl4_rr1.flac
+
+Changes: converted to 48 kHz / 16-bit / mono WAV, trimmed silence, adjusted level.

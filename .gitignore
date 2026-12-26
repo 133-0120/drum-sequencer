@@ -3,8 +3,6 @@
 *.obj
 *.pdb
 *.ilk
-sound/*.wav
-debug.cpp
 AGENT.md
 
 build/AGENT.md
