@@ -1,7 +1,9 @@
 #include "16steps.h"
 #include "play_sound.h"
-#include "miniaudio.h"
 #include "track.h"
+#include "app_path.h"
+#include "TrackList.h"
+#include "miniaudio.h"
 #include <iostream>
 #include <sstream>
 
@@ -92,16 +94,37 @@ int main()
 
     else if (num == 2)
     {
-        std::vector<Track> tracks;
+        TracksList tracks;
         std::string line;
         std::optional<std::vector<int>> result;
         ma_engine engine;
         int bpm, one_step;
         bool valid;
 
-        tracks.emplace_back("snare", "../sound/snare.wav");
-        tracks.emplace_back("kick", "../sound/kick.wav");
-        tracks.emplace_back("hihat", "../sound/hihat.wav");
+        // ここは次のコミットで実装
+        // std::cout << "トラックに入れたい音源を選択してください。\n";
+        // while (1)
+        // {
+        //     std::cout << "soundファイルにある音源：";
+        // }
+
+        valid = tracks.AddTrack("snare");
+        if (!valid)
+        {
+            return 1;
+        }
+
+        valid = tracks.AddTrack("kick");
+        if (!valid)
+        {
+            return 1;
+        }
+
+        valid = tracks.AddTrack("hihat");
+        if (!valid)
+        {
+            return 1;
+        }
 
         std::cout << "BPM(テンポ)を入力：";
 
@@ -133,7 +156,9 @@ int main()
         }
         one_step = calcOneStep(bpm);
 
-        for (Track &track : tracks)
+        std::vector<Track> current_tracks = tracks.GetTracks();
+
+        for (Track &track : current_tracks)
         {
             std::cout << track.name + "のステップ\n";
 
@@ -149,10 +174,10 @@ int main()
         valid = init_engine(engine);
         if (!valid)
         {
-            return -1;
+            return 1;
         }
 
-        play_sounds(engine, tracks, one_step);
+        play_sounds(engine, current_tracks, one_step);
 
         ma_engine_uninit(&engine);
     }
